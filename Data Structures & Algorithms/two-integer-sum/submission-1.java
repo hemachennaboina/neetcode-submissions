@@ -1,0 +1,18 @@
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> result = new HashMap<Integer, Integer>();
+
+        for(int i=0; i< nums.length;i++) {
+            int needed = target- nums[i];
+            Integer previousIndex = result.get(needed);
+
+            if(previousIndex != null) {
+                return new int[] {previousIndex, i};
+            }
+            result.put(nums[i], i);
+        }
+        return new int[] {0,0};
+    }
+    
+}
